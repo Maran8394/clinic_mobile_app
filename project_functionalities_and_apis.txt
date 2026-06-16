@@ -1,0 +1,57 @@
+Project Functionalities and Backend API Requirements
+
+This project is a Flutter mobile application for a clinic appointment system (Aura Health / Clinical Sanctuary).
+
+I. EXISTING AND PLANNED FUNCTIONALITIES
+
+1. User Onboarding & Authentication
+   - Splash/Onboarding screens for new users.
+   - Login system using Mobile Number.
+   - OTP (One-Time Password) verification flow.
+
+2. Home Dashboard
+   - Location-aware header displaying current area.
+   - Search functionality for clinics and specialists.
+   - Dynamic Promotional Carousel for health screenings and workshops.
+   - Category filtering (All Clinics, Pediatrics, Dental, Vision, etc.).
+   - "Nearby Clinics" list with status (Open/Closed), distance, ratings, and availability.
+
+3. Clinic Directory
+   - Comprehensive browsing of active clinics.
+   - Detailed clinic information including address, operating hours, and number of specialists.
+
+4. Booking & Queue Management
+   - List of upcoming appointments.
+   - Real-time queue snapshots (estimated wait time, patients ahead).
+   - Past visit history logs.
+
+5. User Profile
+   - Personal profile management and settings.
+
+II. REQUIRED BACKEND APIs
+
+Based on the current UI and features, the following API endpoints are needed from the backend:
+
+1. Authentication APIs
+   - POST /api/auth/send-otp: Sends an OTP to the user's mobile number.
+   - POST /api/auth/verify-otp: Validates the OTP and returns authentication credentials (e.g., JWT).
+
+2. User Profile APIs
+   - GET /api/user/profile: Retrieves the authenticated user's profile data.
+   - PATCH /api/user/profile: Updates user profile information.
+
+3. Dashboard & Content APIs
+   - GET /api/promotions: Fetches active promotional banners for the home carousel.
+   - GET /api/categories: Fetches the list of clinic categories/specialties.
+
+4. Clinic APIs
+   - GET /api/clinics: Fetches clinics based on filters (category, search query, location coordinates).
+   - GET /api/clinics/{id}: Retrieves detailed information for a specific clinic.
+
+5. Booking APIs
+   - GET /api/bookings: Fetches upcoming and historical appointments for the user.
+   - GET /api/bookings/{id}/queue: Fetches real-time queue status and estimates for a specific appointment.
+   - POST /api/bookings: Creates a new appointment (to be implemented in UI).
+
+6. Location APIs
+   - GET /api/location/nearby: (Optional) If searching purely by location independent of the clinic list.

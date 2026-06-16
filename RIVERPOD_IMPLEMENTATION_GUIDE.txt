@@ -1,0 +1,217 @@
+RIVERPOD IMPLEMENTATION GUIDE
+Project: clinic_mobile_app
+
+Purpose
+Use this guide whenever you add a new feature, screen state, or API integration.
+
+Current Project Setup
+1. ProviderScope is configured in lib/main.dart
+2. Shared global providers live in lib/core/providers/app_providers.dart
+3. Screens read state with ref.watch(...)
+4. Buttons and actions call ref.read(provider.notifier).method()
+
+Current Riverpod Usage
+1. appFlowProvider controls onboarding, login, and authenticated app flow
+2. bottomNavProvider controls bottom tab selection
+
+Core Rules
+1. Keep business logic out of widgets
+2. Widgets should display state and trigger provider actions only
+3. Repositories should handle data source logic
+4. Providers should coordinate state changes
+5. Models should represent typed app data
+
+Recommended Folder Structure For New Features
+Create feature folders under lib/features/<feature_name>/
+
+Suggested structure:
+1. lib/features/<feature_name>/models/
+2. lib/features/<feature_name>/providers/
+3. lib/features/<feature_name>/repositories/
+4. lib/features/<feature_name>/services/
+5. lib/features/<feature_name>/screens/
+6. lib/features/<feature_name>/widgets/
+
+Example
+For appointments:
+1. lib/features/appointments/models/appointment.dart
+2. lib/features/appointments/providers/appointment_providers.dart
+3. lib/features/appointments/repositories/appointment_repository.dart
+4. lib/features/appointments/screens/appointments_page.dart
+5. lib/features/appointments/widgets/appointment_card.dart
+
+Which Provider Type To Use
+1. Provider
+Use for fixed objects with no mutable state
+Examples:
+- repository instances
+- API client
+- formatter services
+
+2. NotifierProvider
+Use for synchronous UI state or local business state
+Examples:
+- selected tab
+- auth stage
+- form mode
+- selected clinic
+
+3. AsyncNotifierProvider
+Use for async state from APIs
+Examples:
+- clinic list
+- doctor schedule
+- appointment history
+
+Feature Implementation Steps
+1. Create feature folder structure
+2. Add model class or classes
+3. Add repository class
+4. Add provider file
+5. Connect provider to screen
+6. Handle loading, success, empty, and error states
+7. Extract reusable widgets
+8. Run flutter analyze
+
+Recommended API Integration Pattern
+1. Screen watches provider
+2. Provider calls repository
+3. Repository calls API service
+4. Repository maps response into typed model
+5. Provider exposes final state to UI
+
+Repository Rules
+Repositories should:
+1. know where data comes from
+2. return typed models
+3. not contain widget logic
+4. not build UI messages
+
+Provider Rules
+Providers should:
+1. own feature state
+2. call repositories
+3. expose clear methods
+4. keep mutation logic centralized
+
+Widget Rules
+Widgets should:
+1. not call HTTP directly
+2. not parse JSON
+3. not contain feature business logic
+4. stay small and focused
+
+Suggested Core API Setup
+Create shared network files under:
+1. lib/core/network/api_client.dart
+2. lib/core/network/api_endpoints.dart
+
+api_client.dart should later own:
+1. base URL
+2. headers
+3. token injection
+4. GET/POST/PUT/DELETE helpers
+5. common error mapping
+
+Config Checklist Before API Work
+1. define endpoint
+2. define request shape
+3. define response shape
+4. create model mapping
+5. choose provider type
+6. define loading UI
+7. define empty state UI
+8. define error state UI
+
+Suggested Build Order For New API Features
+1. Add model
+2. Add repository
+3. Add provider
+4. Add basic screen
+5. Connect API
+6. Add loading state
+7. Add empty state
+8. Add error handling
+
+Mutation Pattern
+For actions like:
+1. login
+2. book appointment
+3. cancel appointment
+4. update profile
+
+Use this pattern:
+1. notifier method starts mutation
+2. set loading state if needed
+3. call repository
+4. handle success
+5. update or invalidate relevant provider state
+
+Naming Conventions
+1. Use feature-specific names
+2. Use noun names for providers
+   Example: clinicListProvider
+3. Use verb names for actions
+   Example: loadClinics, bookAppointment, logout
+
+Performance Guidelines
+1. Watch only the provider needed by the widget
+2. Split big screens into smaller widgets
+3. Avoid one giant global state provider
+4. Keep expensive transformations outside build methods
+5. Use const constructors where possible
+
+Error Handling Guidelines
+1. repositories throw clear exceptions
+2. async providers expose AsyncValue
+3. every API screen should handle:
+- loading
+- success
+- empty
+- error
+
+Auth Expansion Guidance
+If auth becomes real later, add:
+1. lib/features/auth/models/
+2. lib/features/auth/providers/
+3. lib/features/auth/repositories/
+4. lib/features/auth/services/
+
+Real auth should manage:
+1. login
+2. logout
+3. token storage
+4. session restore
+5. current user profile
+
+Do Not Do These
+1. Do not call APIs from widget build methods
+2. Do not keep growing app state in StatefulWidget if Riverpod owns it
+3. Do not place all feature providers into one huge file
+4. Do not return raw dynamic JSON to the UI
+
+Suggested Upcoming Features For This Project
+1. auth
+2. clinics
+3. doctors
+4. appointments
+5. profile
+6. queue/check-in
+
+Recommended Order
+1. auth
+2. clinics
+3. doctors
+4. appointments
+5. profile
+6. queue/check-in
+
+Verification After Every Feature
+1. dart format lib test
+2. flutter analyze
+3. run flutter app if UI changed
+
+Current Reference Files
+1. lib/core/providers/app_providers.dart
+2. lib/screens/app_flow.dart
+3. lib/widgets/app_shell.dart
